@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from fastapi_users import schemas
 import uuid
 from datetime import datetime
@@ -8,8 +8,7 @@ class PostCreate (BaseModel):
     url : str
     file_type :str
     file_name : str
-    title: str
-    content: str
+    
 
 
 class PostResponse(BaseModel):
@@ -20,11 +19,9 @@ class PostResponse(BaseModel):
     file_type : str
     file_name : str
     created_at : datetime
-    title: str
-    content :str
+    model_config = ConfigDict (from_attributes=True)
 
-    class Config :
-        from_attributes = True
+    
 
 
 class UserRead(schemas.BaseUser[uuid.UUID]):
