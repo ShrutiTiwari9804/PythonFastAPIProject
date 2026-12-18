@@ -1,50 +1,76 @@
-<!DOCTYPE html> 
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device=width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PostFlow - Social Feed</title>
-    <link rel = "stylesheet" href = "style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Top Navigation Bar -->
     <header class="navbar">
         <h1>PostFlow 🚀</h1>
+
         <div id="auth-section">
             <span id="user-email"></span>
             <button id="logout-btn" style="display:none;">Logout</button>
         </div>
     </header>
 
-
     <main class="container">
 
+        <!-- Login Section -->
         <section id="login-section" class="card">
             <h2>Login</h2>
-            <form id="login-section" class="card">
-                <input type="email" id="login-email" placeholder="Email required">
-                <input type="password" id="login-password" placeholder="Password" required>
-                <button type="submit">Login</button>            
-            
+
+            <form id="login-form">
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">Login</button>
             </form>
         </section>
 
+        <!-- Upload Section -->
         <section id="upload-section" class="card" style="display:none;">
-        <h2>Create New Post</h2>
-        <form id="upload-form">
-            <textarea id="post-cation" placeholder="Write a Caption....."></textarea>
-            <input type="file" id="post-file" required>
-            <button type="submit">Upload Post</button>
-        </form>  
+            <h2>Create New Post</h2>
+
+            <form id="upload-form">
+                <textarea
+                    id="post-caption"
+                    placeholder="Write a caption..."
+                ></textarea>
+
+                <input
+                    type="file"
+                    id="post-file"
+                    accept="image/*,video/*"
+                    required
+                >
+
+                <button type="submit">Upload Post</button>
+            </form>
         </section>
 
-
+        <!-- Feed Section -->
         <section id="feed-section">
             <h2>Feed</h2>
-            <div id="posts-container">
-            </div>
+            <div id="posts-container"></div>
         </section>
+
     </main>
 
     <script src="script.js"></script>

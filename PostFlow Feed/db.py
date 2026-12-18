@@ -4,9 +4,10 @@ import uuid
 from sqlalchemy import Column, String, Text, DateTime, ForeignKey, Uuid
 from sqlalchemy.ext.asyncio import  AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase, relationship
-from datetime import datetime
+from datetime import datetime, timezone
 from fastapi import Depends
 from fastapi_users.db import SQLAlchemyUserDatabase, SQLAlchemyBaseUserTableUUID
+
 DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 
 class Base(DeclarativeBase):
@@ -25,7 +26,7 @@ class Post(Base):
     url = Column(String, nullable= False)
     file_type = Column (String, nullable=False)
     file_name = Column(String, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     user = relationship("User", back_populates= "posts")
 
@@ -43,5 +44,7 @@ async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
-async def get_user_db(session : AsyncSession = Depends (get_async_session)):
-    yield SQLAlchemyUserDatabase (session , User)
+async def get_user_db(
+        session: AsyncSession = Depends(get_async_session),
+) -> AsyncGenerator[SQLAlchemyUserDatabase[User, uuid.UUID], None]:
+    yield SQLAlchemyUserDatabase(session, User)
